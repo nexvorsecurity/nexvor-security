@@ -62,7 +62,7 @@ css = """
 with gr.Blocks(css=css, theme=gr.themes.Soft()) as demo:
 
     gr.Image(
-        value="NEXVOR_Logo.png",  
+        value="NEXVOR Cybersecurity Shield Poster.png",  
         show_label=False,
         container=False,
         height=180
