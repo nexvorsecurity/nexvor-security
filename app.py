@@ -65,7 +65,7 @@ with gr.Blocks(css=css, theme=gr.themes.Soft()) as demo:
         value="NEXVOR Cybersecurity Shield Poster.png",  
         show_label=False,
         container=False,
-        height=180
+        height=260
     )
 
     gr.Markdown(
