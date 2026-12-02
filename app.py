@@ -62,7 +62,7 @@ css = """
 with gr.Blocks( 
     css=css,
     theme=gr.themes.Soft(),
-    <meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />
+    head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />',
 ) as demo:
 
     gr.Image(
