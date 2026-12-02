@@ -61,8 +61,7 @@ css = """
 
 with gr.Blocks( 
     css=css,
-    theme=gr.themes.Soft(),
-    head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />',
+    theme=gr.themes.Soft()
 ) as demo:
 
     gr.Image(
@@ -128,8 +127,11 @@ through technology and awareness.
     )
 
 import os
-
-demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))     
+demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860)),
+    head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />'
+)
     
      
     
