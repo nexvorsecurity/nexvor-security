@@ -59,7 +59,11 @@ css = """
 }
 """
 
-with gr.Blocks(css=css, theme=gr.themes.Soft()) as demo:
+with gr.Blocks(
+    css=css,
+    theme=gr.themes.Soft(),
+    head='<meta name="google-site-verification" content="YOUR_TOKEN" />'
+) as demo:
 
     gr.Image(
         value="NEXVOR Cybersecurity Shield Poster.png",  
