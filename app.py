@@ -59,7 +59,7 @@ css = """
 }
 """
 
-with gr.Blocks(
+with gr.Blocks( 
     css=css,
     theme=gr.themes.Soft(),
     head='<meta name="google-site-verification" content="YOUR_TOKEN" />'
