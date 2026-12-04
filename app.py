@@ -1,10 +1,16 @@
+
+import os
 import gradio as gr
 
+# NEXVOR logo
+LOGO_PATH = "NEXVOR Cybersecurity Shield Poster.png"
+
+# Job offer warning checker
 def check_offer(message):
+    if not message or not message.strip():
+        return "Please enter a job offer message."
+
     warning_words = [
-        "urgent payment",
-        "limited time offer",
-        "no interview required",
         "registration fee",
         "processing fee",
         "pay money",
@@ -20,119 +26,113 @@ def check_offer(message):
 
     matched = ", ".join(found) if found else "None"
 
-    if len(found) >= 3:
+    if len(found) >= 2:
         return (
             "🔴 HIGH RISK — Multiple warning signs found.\n"
-            f"Matched words: {matched}"
+            f"Matched words: {matched}\n\n"
+            "Please verify the offer independently."
         )
 
-    elif len(found) >= 1:
+    elif len(found) == 1:
         return (
-            "🟠 MEDIUM RISK — Warning signs found.\n"
-            f"Matched words: {matched}"
+            "🟠 MEDIUM RISK — A warning sign was found.\n"
+            f"Matched words: {matched}\n\n"
+            "Please verify the offer independently."
         )
 
     else:
         return (
-            "🟢 NO LISTED WARNING SIGNS — Verify independently.\n"
-            f"Matched words: {matched}"
+            "🟢 NO LISTED WARNING SIGNS — "
+            "Verify independently.\n"
+            "Matched words: None\n\n"
+            "This result does not guarantee that the offer is genuine."
         )
 
 
+# Page design
 css = """
 .gradio-container {
-    background: linear-gradient(135deg, #071126, #151044);
-    color: white;
+    max-width: 900px !important;
+    margin: auto !important;
 }
+
 #main-title {
     text-align: center;
-    color: #55d9ff;
+    color: #16a6d8;
 }
+
 #subtitle {
     text-align: center;
-    color: #c5d5f5;
-}
-#check-btn {
-    background: #087cf0;
-    color: white;
-    border: none;
 }
 """
 
+# Google Search Console verification
+google_verification = """
+<meta name="google-site-verification"
+content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />
+"""
+
+# App layout
 with gr.Blocks() as demo:
-    css=css,
-    theme=gr.themes.Soft()
 
-
-    gr.Image(
-        value="NEXVOR Cybersecurity Shield Poster.png",  
-        show_label=False,
-        container=False,
-        height=260
-    )
+    if os.path.exists(LOGO_PATH):
+        gr.Image(
+            value=LOGO_PATH,
+            show_label=False,
+            height=180,
+            interactive=False
+        )
 
     gr.Markdown(
-        "# 🛡️ NEXVOR SECURITY",
+        "# NEXVOR SECURITY",
         elem_id="main-title"
     )
 
     gr.Markdown(
-        "### Detect • Protect • Empower",
+        "### AI-Based Job Offer Warning Checker",
         elem_id="subtitle"
     )
 
-    gr.Markdown("## Job Scam Detection System")
-    gr.Markdown("""
-### About NEXVOR
-NEXVOR SECURITY helps users identify
-potentially suspicious job offers.
+    gr.Markdown(
+        "Enter a job offer message below to check for "
+        "common warning signs."
+    )
 
-Our goal is to promote safer job searching
-through technology and awareness.
-""")
+    message_input = gr.Textbox(
+        label="Job Offer Message",
+        placeholder="Paste your job offer message here...",
+        lines=6
+    )
 
-    message = gr.Textbox(
+    check_button = gr.Button(
+        "Check Job Offer",
+        variant="primary"
+    )
+
+    result_output = gr.Textbox(
+        label="Analysis Result",
         lines=5,
-        label="Enter Job Offer Message",
-        placeholder="Paste the job offer message here..."
+        interactive=False
     )
 
-    check_btn = gr.Button(
-        "CHECK JOB OFFER",
-        elem_id="check-btn"
-    )
-
-    result = gr.Textbox(
-        label="NEXVOR Security Result"
-    )
-
-    check_btn.click(
+    check_button.click(
         fn=check_offer,
-        inputs=message,
-        outputs=result
-    )
-
-    gr.Markdown("---")
-    gr.Markdown("### ⚠️ Disclaimer")
-
-    gr.Markdown(
-        "NEXVOR is a keyword-based job offer screening prototype. "
-        "It may not detect every scam. Always verify job offers "
-        "through official company sources. A low-risk result does "
-        "not guarantee that a job offer is genuine."
+        inputs=message_input,
+        outputs=result_output
     )
 
     gr.Markdown(
-        "© 2026 NEXVOR SECURITY | Detect • Protect • Empower"
+        "---\n"
+        "NEXVOR SECURITY | Always verify job offers independently."
     )
 
-import os
-demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860)),
-    css=css,
-    theme=gr.themes.Soft(),
-    head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M" />'
-)
-     
-    
+
+# Start the app
+if __name__ == "__main__":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860)),
+        theme=gr.themes.Soft(),
+        css=css,
+        head=google_verification
+    )
