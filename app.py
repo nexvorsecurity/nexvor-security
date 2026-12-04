@@ -131,6 +131,11 @@ gr.Markdown(
 if __name__ == "__main__":
     import os
 
+    google_verification = (
+        '<meta name="google-site-verification" '
+        'content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M">'
+    )
+
     demo.launch(
         server_name="0.0.0.0",
         server_port=int(os.environ.get("PORT", 7860)),
