@@ -121,17 +121,11 @@ with gr.Blocks() as demo:
         outputs=result_output
     )
 
-    gr.Markdown(
-        "---\n"
-        "NEXVOR SECURITY | Always verify job offers independently."
-    )
-
-
-# Start the app
-      "---\n"
-        "NEXVOR SECURITY | Always verify job offers independently."
-    )
-
+    
+gr.Markdown(
+    "---\n"
+    "NEXVOR SECURITY | Always verify job offers independently."
+)
 
 # Start the app
 if __name__ == "__main__":
