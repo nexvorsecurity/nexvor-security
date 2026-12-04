@@ -128,14 +128,19 @@ with gr.Blocks() as demo:
 
 
 # Start the app
-if __name__ == "__main__":
-    demo.launch(
-        import os
+      "---\n"
+        "NEXVOR SECURITY | Always verify job offers independently."
+    )
 
-demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860)),
-    theme=gr.themes.Soft(),
-    css=css,
-    head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M">'
-)
+
+# Start the app
+if __name__ == "__main__":
+    import os
+
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860)),
+        theme=gr.themes.Soft(),
+        css=css,
+        head='<meta name="google-site-verification" content="E_bRXMqd3ynZxgKUa5uh8wK7NYxWU5zUuFymFaGhq0M">'
+    )
